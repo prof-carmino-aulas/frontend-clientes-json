@@ -1,0 +1,46 @@
+.app {
+  min-height: 100vh;
+  padding: var(--spacing-page);
+}
+
+.clientes-page {
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.clientes-page__header {
+  margin-bottom: 24px;
+}
+
+.clientes-page__heading {
+  min-width: 0;
+}
+
+.clientes-page__title {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+}
+
+.clientes-page__subtitle {
+  margin: 0;
+  font-size: 0.98rem;
+  color: var(--color-text-secondary);
+}
+
+.clientes-page__toolbar {
+  margin-bottom: 20px;
+}
+
+.clientes-page__message {
+  margin-bottom: 18px;
+}
+
+@media (max-width: 720px) {
+  .clientes-page__header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,35 @@
+.cliente-item {
+  padding: 18px 20px;
+}
+
+.cliente-item__content {
+  min-width: 0;
+}
+
+.cliente-item__name {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--color-text-primary);
+}
+
+.cliente-item__info {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 0.92rem;
+}
+
+.cliente-item__actions {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 640px) {
+  .cliente-item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .cliente-item__actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
