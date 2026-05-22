@@ -5,7 +5,7 @@
   display: grid;
   place-items: center;
   padding: 24px;
-  background-color: rgba(15, 23, 42, 0.45);
+  background-color: var(--color-overlay-modal);
 }
 
 .cliente-modal {
@@ -24,7 +24,7 @@
 
 .cliente-modal__title {
   margin: 0;
-  font-size: 1.25rem;
+  font-size: var(--font-size-xl);
   color: var(--color-text-primary);
 }
 

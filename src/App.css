@@ -19,14 +19,14 @@
 
 .clientes-page__title {
   margin: 0;
-  font-size: 2rem;
-  line-height: 1.2;
+  font-size: var(--font-size-2xl);
+  line-height: var(--line-height-tight);
   color: var(--color-text-primary);
 }
 
 .clientes-page__subtitle {
   margin: 0;
-  font-size: 0.98rem;
+  font-size: var(--font-size-base);
   color: var(--color-text-secondary);
 }
 

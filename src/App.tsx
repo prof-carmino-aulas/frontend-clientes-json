@@ -3,12 +3,7 @@ import { FaPlus } from "react-icons/fa";
 
 import type { Cliente, ClienteFormData } from "./types/Cliente";
 
-import {
-  atualizarCliente,
-  cadastrarCliente,
-  excluirCliente,
-  listarClientes,
-} from "./services/clienteService";
+import { atualizarCliente, cadastrarCliente, excluirCliente, listarClientes } from "./services/clienteService";
 
 import { ClienteFormModal } from "./components/ClienteFormModal/ClienteFormModal";
 import { ClienteList } from "./components/ClienteList/ClienteList";
@@ -20,8 +15,7 @@ export default function App() {
   const [clientes, setClientes] = useState<Cliente[]>([]);
   const [valorBusca, setValorBusca] = useState("");
   const [modalAberto, setModalAberto] = useState(false);
-  const [clienteSelecionado, setClienteSelecionado] =
-    useState<Cliente | null>(null);
+  const [clienteSelecionado, setClienteSelecionado] = useState<Cliente | null>(null);
   const [carregando, setCarregando] = useState(false);
   const [mensagemErro, setMensagemErro] = useState("");
 
@@ -77,9 +71,7 @@ export default function App() {
   }
 
   async function removerCliente(id: string) {
-    const confirmou = globalThis.confirm(
-      "Deseja realmente excluir este cliente?"
-    );
+    const confirmou = globalThis.confirm("Deseja realmente excluir este cliente?");
 
     if (!confirmou) {
       return;
@@ -107,11 +99,7 @@ export default function App() {
       const email = cliente.email.toLowerCase();
       const telefone = cliente.telefone.toLowerCase();
 
-      return (
-        nome.includes(busca) ||
-        email.includes(busca) ||
-        telefone.includes(busca)
-      );
+      return nome.includes(busca) || email.includes(busca) || telefone.includes(busca);
     });
   }, [clientes, valorBusca]);
 
@@ -122,53 +110,30 @@ export default function App() {
           <div className="clientes-page__heading stack stack--sm">
             <h1 className="clientes-page__title">Cadastro de clientes</h1>
 
-            <p className="clientes-page__subtitle">
-              Gerenciamento simples de clientes consumindo uma API em JSON.
-            </p>
+            <p className="clientes-page__subtitle">Gerenciamento simples de clientes consumindo uma API em JSON.</p>
           </div>
 
-          <button
-            className="button button--primary"
-            type="button"
-            onClick={abrirModalCadastro}
-          >
+          <button className="button button--primary" type="button" onClick={abrirModalCadastro}>
             <FaPlus />
             Novo cliente
           </button>
         </header>
 
         <div className="clientes-page__toolbar">
-          <SearchBar
-            valorBusca={valorBusca}
-            onChangeBusca={setValorBusca}
-          />
+          <SearchBar valorBusca={valorBusca} onChangeBusca={setValorBusca} />
         </div>
 
-        {mensagemErro && (
-          <div className="message message--error clientes-page__message">
-            {mensagemErro}
-          </div>
-        )}
+        {mensagemErro && <div className="message message--error clientes-page__message">{mensagemErro}</div>}
 
         {carregando ? (
-          <div className="empty-state surface">
-            Carregando clientes...
-          </div>
+          <div className="empty-state surface">Carregando clientes...</div>
         ) : (
-          <ClienteList
-            clientes={clientesFiltrados}
-            onEditar={abrirModalEdicao}
-            onExcluir={removerCliente}
-          />
+          <ClienteList clientes={clientesFiltrados} onEditar={abrirModalEdicao} onExcluir={removerCliente} />
         )}
       </section>
 
       {modalAberto && (
-        <ClienteFormModal
-          clienteSelecionado={clienteSelecionado}
-          onSalvar={salvarCliente}
-          onCancelar={fecharModal}
-        />
+        <ClienteFormModal clienteSelecionado={clienteSelecionado} onSalvar={salvarCliente} onCancelar={fecharModal} />
       )}
     </main>
   );
